@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇺🇸 美国 · 加拿大 🇨🇦 之行</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f5f0eb;
+    color: #3d3226;
+    min-height: 100vh;
+    padding: 16px;
+  }
+
+  .container { max-width: 680px; margin: 0 auto; padding-bottom: 60px; }
+
+  /* Header */
+  .header { text-align: center; padding: 28px 16px 8px; }
+  .header h1 { font-size: 26px; font-weight: 700; color: #5a3e2b; }
+  .header .subtitle { font-size: 14px; color: #9b8579; margin-top: 4px; }
+
+  /* Identity */
+  .identity-bar { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 10px 0 0; }
+  .identity-bar span.label { font-size: 13px; color: #9b8579; }
+  .identity-btn { padding: 8px 20px; font-size: 14px; font-weight: 600; border-radius: 20px; border: 2px solid #ddd; background: #fff; color: #888; cursor: pointer; transition: all .2s; font-family: inherit; }
+  .identity-btn.active-me { background: #e07b39; border-color: #e07b39; color: #fff; }
+  .identity-btn.active-mimi { background: #5b9a8b; border-color: #5b9a8b; color: #fff; }
+
+  /* Stats */
+  .stats-bar { display: flex; gap: 12px; margin: 16px 0 20px; flex-wrap: wrap; }
+  .stat-card { flex: 1 1 120px; background: #fff; border-radius: 12px; padding: 12px 14px; box-shadow: 0 1px 4px rgba(0,0,0,.06); text-align: center; min-width: 105px; }
+  .stat-card .label { font-size: 12px; color: #9b8579; margin-bottom: 4px; }
+  .stat-card .value { font-size: 20px; font-weight: 700; }
+  .stat-card.me .value { color: #e07b39; }
+  .stat-card.mimi .value { color: #5b9a8b; }
+  .stat-card .share-btn { display: block; margin-top: 6px; font-size: 11px; color: #9b8579; cursor: pointer; border: none; background: none; font-family: inherit; text-decoration: underline; }
+  .stat-card .share-btn:hover { color: #5a3e2b; }
+
+  .progress-wrap { flex: 2 1 240px; background: #fff; border-radius: 12px; padding: 12px 16px; box-shadow: 0 1px 4px rgba(0,0,0,.06); display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: 200px; }
+  .prog-row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .prog-row .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .prog-row .dot.me { background: #e07b39; }
+  .prog-row .dot.mimi { background: #5b9a8b; }
+  .prog-row .bar-bg { flex: 1; height: 8px; background: #eee; border-radius: 4px; overflow: hidden; }
+  .prog-row .bar-fill { display: block; height: 100%; border-radius: 4px; transition: width .35s ease; }
+  .prog-row .bar-fill.me { background: #e07b39; }
+  .prog-row .bar-fill.mimi { background: #5b9a8b; }
+  .prog-row .pct { font-weight: 600; font-size: 12px; width: 34px; text-align: right; }
+
+  /* Import area */
+  .import-area { background: #fff; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+  .import-area summary { font-size: 13px; color: #9b8579; cursor: pointer; font-weight: 600; }
+  .import-row { display: flex; gap: 8px; margin-top: 8px; }
+  .import-row input { flex: 1; padding: 8px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 13px; font-family: inherit; }
+  .import-row button { padding: 8px 16px; border: none; border-radius: 8px; font-size: 13px; cursor: pointer; font-weight: 600; font-family: inherit; }
+  .import-row .btn-me { background: #e07b39; color: #fff; }
+  .import-row .btn-mimi { background: #5b9a8b; color: #fff; }
+  .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 10px 24px; border-radius: 20px; font-size: 14px; z-index: 999; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+
+  /* Sections */
+  .section { background: #fff; border-radius: 14px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.06); overflow: hidden; }
+  .section-header { padding: 14px 18px; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #f0ebe4; }
+  .section-header .emoji { font-size: 20px; }
+  .section-header .sec-name { color: #5a3e2b; }
+  .section-header .sec-count { font-size: 12px; color: #b5a395; margin-left: auto; font-weight: 500; }
+
+  /* Rows */
+  .row { display: flex; align-items: center; padding: 12px 18px; border-bottom: 1px solid #faf7f3; gap: 10px; }
+  .row:last-child { border-bottom: none; }
+  .row.checked-both { background: #f7faf4; }
+  .row .num { font-size: 13px; font-weight: 700; color: #c4b5a5; width: 26px; flex-shrink: 0; text-align: right; }
+  .row .text { flex: 1; font-size: 15px; line-height: 1.45; color: #3d3226; }
+
+  /* Dual checkboxes */
+  .checks { display: flex; gap: 10px; flex-shrink: 0; align-items: center; }
+  .check-label { display: flex; align-items: center; gap: 4px; cursor: pointer; user-select: none; font-size: 12px; color: #888; padding: 4px 6px; border-radius: 6px; transition: background .15s, color .15s; }
+  .check-label:hover { background: #f5f0eb; }
+  .check-label.me.checked { color: #d06c2a; font-weight: 600; }
+  .check-label.mimi.checked { color: #4a8b7c; font-weight: 600; }
+  .check-label.locked { cursor: default; opacity: 0.5; }
+  .check-label.locked:hover { background: transparent; }
+  .check-label.locked input { cursor: default; }
+  .check-label input[type=checkbox] { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; border: 2px solid #d5cbc2; border-radius: 6px; cursor: pointer; position: relative; transition: all .2s; flex-shrink: 0; }
+  .check-label.me input { border-color: #f0c4a0; }
+  .check-label.mimi input { border-color: #a8d5c8; }
+  .check-label input:checked { border-color: transparent; }
+  .check-label.me input:checked { background: #e07b39; }
+  .check-label.mimi input:checked { background: #5b9a8b; }
+  .check-label input:checked::after { content: ""; position: absolute; left: 6px; top: 2px; width: 7px; height: 12px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+  /* Single checkbox */
+  .single-cb { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; border: 2px solid #d5cbc2; border-radius: 50%; cursor: pointer; position: relative; transition: all .2s; flex-shrink: 0; }
+  .single-cb:checked { background: #8b7e6a; border-color: #8b7e6a; }
+  .single-cb:checked::after { content: ""; position: absolute; left: 7px; top: 3px; width: 6px; height: 11px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+  /* Footer */
+  .footer-actions { display: flex; justify-content: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .btn { padding: 8px 18px; font-size: 13px; border-radius: 20px; border: 1px solid #ddd; background: #fff; color: #777; cursor: pointer; transition: all .2s; font-family: inherit; }
+  .btn:hover { background: #f5f0eb; color: #5a3e2b; }
+  .btn.danger:hover { background: #fee; border-color: #e88; color: #c33; }
+
+  @media (max-width: 480px) {
+    .container { padding: 0 4px 60px; }
+    .header h1 { font-size: 20px; }
+    .row { padding: 10px 12px; gap: 6px; }
+    .checks { gap: 4px; }
+    .check-label { font-size: 11px; padding: 3px 4px; }
+    .check-label input, .single-cb { width: 20px; height: 20px; }
+    .row .text { font-size: 13px; }
+    .row .num { width: 20px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>🇺🇸 美国 · 加拿大 🇨🇦 之行</h1>
+    <p class="subtitle">各自勾选 · 互相分享进度</p>
+  </div>
+
+  <!-- Identity -->
+  <div class="identity-bar">
+    <span class="label">👀 我是：</span>
+    <button class="identity-btn active-me" id="btnMe" onclick="switchIdentity('me')">我</button>
+    <button class="identity-btn" id="btnMimi" onclick="switchIdentity('mimi')">咪咪</button>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat-card me">
+      <div class="label">👩‍🦰 我已完成</div>
+      <div class="value" id="statMe">0</div>
+      <button class="share-btn" onclick="shareProgress('me')">📤 分享我的进度</button>
+    </div>
+    <div class="stat-card mimi">
+      <div class="label">🐱 咪咪已完成</div>
+      <div class="value" id="statMimi">0</div>
+      <button class="share-btn" onclick="shareProgress('mimi')">📤 分享咪咪进度</button>
+    </div>
+    <div class="progress-wrap">
+      <div class="prog-row">
+        <span class="dot me"></span><span>我</span>
+        <span class="bar-bg"><span class="bar-fill me" id="barMe" style="width:0%"></span></span>
+        <span class="pct" id="pctMe">0%</span>
+      </div>
+      <div class="prog-row">
+        <span class="dot mimi"></span><span>咪咪</span>
+        <span class="bar-bg"><span class="bar-fill mimi" id="barMimi" style="width:0%"></span></span>
+        <span class="pct" id="pctMimi">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import -->
+  <details class="import-area">
+    <summary>📥 收到对方的进度文字？点这里粘贴导入</summary>
+    <div class="import-row">
+      <input type="text" id="importInput" placeholder="粘贴对方发来的进度文字...">
+      <button class="btn-me" onclick="importProgress('me')">导入"我"</button>
+      <button class="btn-mimi" onclick="importProgress('mimi')">导入"咪咪"</button>
+    </div>
+  </details>
+
+  <div id="checklist"></div>
+
+  <div class="footer-actions">
+    <button class="btn" onclick="resetPerson('me')">🔄 重置"我"的勾选</button>
+    <button class="btn" onclick="resetPerson('mimi')">🔄 重置"咪咪"的勾选</button>
+    <button class="btn danger" onclick="resetAll()">⚠️ 全部重置</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== DATA ====================
+const checklistData = [
+  { emoji: "📄", title: "证件 & 行程类", dual: true, items: [
+    { num: 1,  text: "新旧护照（有美签页的）+ 签证" },
+    { num: 2,  text: "EVUS" },
+    { num: 3,  text: "英文机票" },
+    { num: 4,  text: "酒店英文订单 / 朋友家英文地址 + 电话 + 邮编 + 英文行程单" },
+    { num: 5,  text: "Visa / Master卡 + $300–500 现金" },
+  ]},
+  { emoji: "📱", title: "通讯 & 充电类", dual: true, items: [
+    { num: 6,  text: "电话流量卡 + 换卡针" },
+    { num: 7,  text: "充电宝" },
+    { num: 8,  text: "充电线" },
+    { num: 9,  text: "转换插头 + 排插" },
+  ]},
+  { emoji: "👗", title: "衣物 & 个人用品", dual: true, items: [
+    { num: 10, text: "外套" },
+    { num: 11, text: "U型枕" },
+    { num: 12, text: "洗澡防滑拖鞋" },
+    { num: 13, text: "面膜" },
+    { num: 14, text: "防晒霜 + 防晒帽 + 墨镜 + 雨伞" },
+    { num: 15, text: "少量卫生巾" },
+    { num: 16, text: "大量一次性内裤 + 袜子" },
+    { num: 17, text: "护发素" },
+    { num: 18, text: "梳子" },
+    { num: 19, text: "牙刷 + 冲牙器 + 漱口水" },
+    { num: 20, text: "耳塞 + 眼罩 + 褪黑素" },
+    { num: 21, text: "耳机 + 便携音箱" },
+    { num: 22, text: "药品：感冒药 / 晕船药 / 过敏药 / 驱蚊 / 创可贴" },
+  ]},
+  { emoji: "🎒", title: "可选择携带物品", dual: false, items: [
+    { num: 23, text: "芯片信用卡" },
+    { num: 24, text: "零钱包" },
+    { num: 25, text: "指甲钳" },
+    { num: 26, text: "润唇膏" },
+    { num: 28, text: "自拍支架" },
+  ]},
+];
+
+const STORAGE_KEY = "checklist_v4";
+let dualTotal = 0;
+checklistData.forEach(s => { if (s.dual) dualTotal += s.items.length; });
+
+// ==================== IDENTITY ====================
+let myIdentity = localStorage.getItem("ck_id") || "me";
+
+function switchIdentity(id) {
+  myIdentity = id;
+  localStorage.setItem("ck_id", id);
+  document.getElementById("btnMe").className = "identity-btn" + (id === "me" ? " active-me" : "");
+  document.getElementById("btnMimi").className = "identity-btn" + (id === "mimi" ? " active-mimi" : "");
+  render();
+}
+
+// ==================== STATE ====================
+let state = {};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state = JSON.parse(raw);
+  } catch(e) { state = {}; }
+  checklistData.forEach(s => s.items.forEach(it => {
+    if (s.dual) {
+      if (!state[it.num] || typeof state[it.num] !== "object") state[it.num] = { me: false, mimi: false };
+      if (typeof state[it.num].me !== "boolean") state[it.num].me = false;
+      if (typeof state[it.num].mimi !== "boolean") state[it.num].mimi = false;
+    } else {
+      if (typeof state[it.num] === "object") state[it.num] = !!(state[it.num]?.me || state[it.num]?.mimi);
+      if (typeof state[it.num] !== "boolean") state[it.num] = false;
+    }
+  }));
+}
+
+function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+// ==================== ACTIONS ====================
+function toggleDual(num, person) {
+  if (person !== myIdentity) return;
+  state[num][person] = !state[num][person];
+  saveState();
+  updateStats();
+  updateRowVisual(num);
+}
+
+function toggleSingle(num) {
+  state[num] = !state[num];
+  saveState();
+  updateStats();
+  updateRowVisual(num);
+}
+
+function resetPerson(person) {
+  const label = person === 'me' ? '我' : '咪咪';
+  if (!confirm(`确定重置"${label}"的全部勾选记录吗？`)) return;
+  checklistData.forEach(s => s.items.forEach(it => {
+    if (s.dual && state[it.num]) state[it.num][person] = false;
+  }));
+  saveState();
+  render();
+}
+
+function resetAll() {
+  if (!confirm("确定清空两人的全部勾选记录吗？此操作不可恢复！")) return;
+  state = {};
+  checklistData.forEach(s => s.items.forEach(it => {
+    if (s.dual) state[it.num] = { me: false, mimi: false };
+    else state[it.num] = false;
+  }));
+  saveState();
+  render();
+}
+
+// ==================== SHARE / IMPORT ====================
+function shareProgress(person) {
+  const counts = { me: 0, mimi: 0 };
+  checklistData.forEach(s => {
+    if (!s.dual) return;
+    s.items.forEach(it => {
+      if (state[it.num]?.me) counts.me++;
+      if (state[it.num]?.mimi) counts.mimi++;
+    });
+  });
+  // Encode as short string: "M:5/22" or "I:8/22"
+  const label = person === 'me' ? '我' : '咪咪';
+  const code = person === 'me' ? 'I' : 'M';
+  const done = person === 'me' ? counts.me : counts.mimi;
+  const text = `${code}:${done}/${dualTotal} (${label}已完成${done}/${dualTotal})`;
+  copyToClipboard(text);
+  showToast(`✅ "${label}"的进度已复制：${done}/${dualTotal} — 发微信给对方就行！`);
+}
+
+function importProgress(person) {
+  const input = document.getElementById("importInput").value.trim();
+  if (!input) { showToast("请先粘贴对方发来的进度文字"); return; }
+  // Parse: "I:5/22" or "M:8/22" or just number
+  const match = input.match(/([IMim]):?\s*(\d+)\s*\/\s*(\d+)/);
+  if (!match) {
+    // Try raw number
+    const num = parseInt(input);
+    if (isNaN(num)) { showToast("❌ 格式不对，对方发来的文字类似：I:5/22"); return; }
+    importAsProgress(person, num);
+    return;
+  }
+  const code = match[1].toUpperCase();
+  const done = parseInt(match[2]);
+  const expectedPerson = code === 'I' ? 'me' : 'mimi';
+  importAsProgress(expectedPerson, done);
+}
+
+function importAsProgress(person, done) {
+  const label = person === 'me' ? '我' : '咪咪';
+  // Store as "remote progress" in localStorage
+  const key = person === 'me' ? "ck_remote_me" : "ck_remote_mimi";
+  const data = { done, total: dualTotal, updated: Date.now() };
+  localStorage.setItem(key, JSON.stringify(data));
+  document.getElementById("importInput").value = "";
+  updateStats();
+  showToast(`✅ 已更新"${label}"的进度：${done}/${dualTotal}`);
+}
+
+function getRemoteProgress(person) {
+  const key = person === 'me' ? "ck_remote_me" : "ck_remote_mimi";
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  return null;
+}
+
+// ==================== RENDER ====================
+function updateRowVisual(num) {
+  const row = document.getElementById("row-" + num);
+  if (!row) return;
+  const cbMe = row.querySelector(".check-label.me");
+  const cbMimi = row.querySelector(".check-label.mimi");
+  if (cbMe && cbMimi) {
+    const s = state[num] || { me: false, mimi: false };
+    row.querySelector("input.me-cb").checked = s.me;
+    row.querySelector("input.mimi-cb").checked = s.mimi;
+    cbMe.classList.toggle("checked", s.me);
+    cbMimi.classList.toggle("checked", s.mimi);
+    row.classList.toggle("checked-both", s.me && s.mimi);
+    return;
+  }
+  const cb = row.querySelector(".single-cb");
+  if (cb) cb.checked = !!state[num];
+}
+
+function updateStats() {
+  let meDone = 0, mimiDone = 0;
+  checklistData.forEach(s => {
+    if (!s.dual) return;
+    s.items.forEach(it => {
+      if (state[it.num]?.me) meDone++;
+      if (state[it.num]?.mimi) mimiDone++;
+    });
+  });
+
+  // Check remote progress (from import)
+  const remoteMe = getRemoteProgress("me");
+  const remoteMimi = getRemoteProgress("mimi");
+  const displayMe = Math.max(meDone, remoteMe ? remoteMe.done : 0);
+  const displayMimi = Math.max(mimiDone, remoteMimi ? remoteMimi.done : 0);
+
+  const pctMe = dualTotal ? Math.round(displayMe / dualTotal * 100) : 0;
+  const pctMimi = dualTotal ? Math.round(displayMimi / dualTotal * 100) : 0;
+
+  document.getElementById("statMe").textContent = displayMe;
+  document.getElementById("statMimi").textContent = displayMimi;
+  document.getElementById("barMe").style.width = pctMe + "%";
+  document.getElementById("barMimi").style.width = pctMimi + "%";
+  document.getElementById("pctMe").textContent = pctMe + "%";
+  document.getElementById("pctMimi").textContent = pctMimi + "%";
+}
+
+function render() {
+  const container = document.getElementById("checklist");
+  let html = "";
+
+  checklistData.forEach(section => {
+    html += `<div class="section">`;
+    html += `<div class="section-header"><span class="emoji">${section.emoji}</span><span class="sec-name">${section.title}</span><span class="sec-count">${section.items.length} 项</span></div>`;
+
+    section.items.forEach(it => {
+      if (section.dual) {
+        const s = state[it.num] || { me: false, mimi: false };
+        const bothClass = (s.me && s.mimi) ? " checked-both" : "";
+        const meLocked = myIdentity !== "me";
+        const mimiLocked = myIdentity !== "mimi";
+
+        html += `<div class="row${bothClass}" id="row-${it.num}">`;
+        html += `<span class="num">${it.num}</span>`;
+        html += `<span class="text">${it.text}</span>`;
+        html += `<span class="checks">`;
+        html += `<label class="check-label me${s.me ? " checked" : ""}${meLocked ? " locked" : ""}" onclick="event.stopPropagation()">`;
+        html += `<input type="checkbox" class="me-cb" ${s.me ? "checked" : ""} ${meLocked ? "disabled" : ""} onchange="toggleDual(${it.num},'me')">我</label>`;
+        html += `<label class="check-label mimi${s.mimi ? " checked" : ""}${mimiLocked ? " locked" : ""}" onclick="event.stopPropagation()">`;
+        html += `<input type="checkbox" class="mimi-cb" ${s.mimi ? "checked" : ""} ${mimiLocked ? "disabled" : ""} onchange="toggleDual(${it.num},'mimi')">咪咪</label>`;
+        html += `</span></div>`;
+      } else {
+        html += `<div class="row" id="row-${it.num}">`;
+        html += `<span class="num">${it.num}</span>`;
+        html += `<span class="text">${it.text}</span>`;
+        html += `<input type="checkbox" class="single-cb" ${state[it.num] ? "checked" : ""} onchange="toggleSingle(${it.num})">`;
+        html += `</div>`;
+      }
+    });
+
+    html += `</div>`;
+  });
+
+  container.innerHTML = html;
+  updateStats();
+}
+
+// ==================== UTILS ====================
+function copyToClipboard(text) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed"; ta.style.left = "-9999px";
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand("copy");
+  document.body.removeChild(ta);
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._timeout);
+  t._timeout = setTimeout(() => t.classList.remove("show"), 2500);
+}
+
+// ==================== INIT ====================
+myIdentity = localStorage.getItem("ck_id") || "me";
+document.getElementById("btnMe").className = "identity-btn" + (myIdentity === "me" ? " active-me" : "");
+document.getElementById("btnMimi").className = "identity-btn" + (myIdentity === "mimi" ? " active-mimi" : "");
+loadState();
+render();
+</script>
+</body>
+</html>
